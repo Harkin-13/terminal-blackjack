@@ -85,7 +85,15 @@ while True:
                 break
 
             # Players enters 'hit' or 'stand'
-            player_turn = input("Enter 'hit' or 'stand': ").strip().lower()
+    # Ask the player for a valid choice
+            while True:
+                player_turn = input("Enter 'hit' or 'stand': ").strip().lower()
+
+                if player_turn in ("hit", "stand"):
+                    break
+
+                print("Invalid choice! Please enter 'hit' or 'stand'.")
+
             if player_turn == 'hit':
                 player.draw_card(deck)
                 show_hand("Player", player.hand)
