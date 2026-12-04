@@ -14,6 +14,9 @@ def show_hand(name, hand):
 dealer = Dealer()
 player = Player()
 deck = Deck()
+wins = 0
+losses = 0
+ties = 0
 
 while True:
     start_game = input("Type 'play' to begin a new game: ").strip().lower()
@@ -62,12 +65,13 @@ while True:
     dealer_score = dealer.get_score()
     if player_score == 21 and dealer_score == 21:
         print("\nYou and the dealer have Blackjack! It's a tie!")
-        # Show dealer's full hand
+        ties =+1
         show_hand("Dealer", dealer.hand)
         round_over = True
 
     elif dealer_score == 21:
         print("\nDealer has Blackjack! You lose.")
+        losses =+1
         show_hand("Dealer", dealer.hand)
         round_over = True
 
@@ -80,6 +84,7 @@ while True:
             # Check for blackjack (auto-win)
             if player_score == 21:
                 print("Blackjack! You win!")
+                wins =+1
                 show_hand("Dealer", dealer.hand)
                 round_over = True
                 break
@@ -97,6 +102,7 @@ while True:
             # Player bust logic
             if player_score > 21:
                 print("You bust!")
+                losses =+1
                 player_bust = True
                 break
 
@@ -128,15 +134,24 @@ while True:
             if dealer_score > 21:
                 print("Dealer busts!")
                 print("You win!")
+                wins=+1
             elif player_score > dealer_score:
                 print("You win!")
             elif dealer_score > player_score:
                 print("Dealer wins!")
+                losses =+1
             else:
                 print("It's a tie!")
+                ties =+1
 
     # Final Score
     print(f"\nFinal Scores — You: {player_score} | Dealer: {dealer_score}")
+
+    print ("\n---Player Round---")
+    print(f"{wins}")
+    print(f"{losses}")
+    print(f"{ties}")
+
 
     play_again = input("Play again? (yes/no): ").lower()
     if play_again != "yes":
