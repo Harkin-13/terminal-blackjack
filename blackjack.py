@@ -1,4 +1,3 @@
-
 import time
 from deck import Deck
 from player import Dealer
@@ -18,12 +17,12 @@ dealer = Dealer()
 player = Player()
 deck = Deck()
 
-# Track player performance
+# Improvement 1: Track player performance
 wins = 0
 losses = 0
 ties = 0
 
-# Starting virtual balance
+# Improvement 2: Starting virtual balance
 balance = 1000
 
 while True:
@@ -198,6 +197,19 @@ while True:
     print(f"Losses: {losses}")
     print(f"Ties: {ties}")
     print(f"Current balance: ${balance}")
+
+    # Improvement 3: Calculate game statistics
+    total_games = wins + losses + ties
+
+    if total_games > 0:
+        win_percentage = (wins / total_games) * 100
+    else:
+        win_percentage = 0
+
+    # Display game statistics
+    print("\n--- Game Statistics ---")
+    print(f"Total games played: {total_games}")
+    print(f"Winning percentage: {win_percentage:.2f}%")
 
     # Check if player has run out of money
     if balance <= 0:
