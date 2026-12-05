@@ -83,11 +83,17 @@ while True:
                 print("21! Standing...")
                 break
 
-            # Players enters 'hit' or 'stand'
-            player_turn = input("Enter 'hit' or 'stand': ").strip().lower()
-            if player_turn == 'hit':
-                player.draw_card(deck)
-                show_hand("Player", player.hand)
+            # Players enters h or s
+            player_turn = input("Enter 'h' (hit) or 's' (stand): ").strip().lower()
+            if player_turn in ('s', 'stand'):
+                break
+
+            if player_turn not in ('h', 'hit'):
+                print("Invalid input. Please enter 'h' or 's'.")
+                continue
+
+            player.draw_card(deck)
+            show_hand("Player", player.hand)
 
             # Determine player score
             player_score = player.get_score()
@@ -99,9 +105,6 @@ while True:
                 player_bust = True
                 break
 
-            # when player stands
-            if player_turn == 'stand':
-                break
         
         time.sleep(1)
 
@@ -137,6 +140,6 @@ while True:
     # Final Score
     print(f"\nFinal Scores — You: {player_score} | Dealer: {dealer_score}")
 
-    play_again = input("Play again? (yes/no): ").lower()
-    if play_again != "yes":
+    play_again = input("Play again? (y/n): ").lower()
+    if play_again not in ("yes", "y"):
         break
