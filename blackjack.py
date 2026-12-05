@@ -1,7 +1,8 @@
 import time
 from deck import Deck
-from player import Dealer
-from player import Player
+from player import Dealer, Player
+from betting import start_bankroll, payout
+
 
 def show_hand(name, hand):
     cards = " ".join(str(card) for card in hand)
@@ -13,6 +14,7 @@ def show_hand(name, hand):
 dealer = Dealer()
 player = Player()
 deck = Deck()
+bankroll = start_bankroll
 
 while True:
     start_game = input("Type 'play' to begin a new game: ").strip().lower()
@@ -24,10 +26,19 @@ while True:
 # ---------
 while True:
     print("\n" + "-" * 40)
+    
+    #out of money
+    if bankroll <= 0:
+        print("You're out of money! Game over.")
+        break
+
+    #bankroll print
+    print(f"Bankroll: ${bankroll}")
+    bet = int(input("Place a bet: $"))
+
     dealer_score = 0
     player_score = 0
-    player_bust = False
-    round_over = False
+    result = None #change result to "blackjack", "win", "push", or "loss"
 
     dealer.reset_hand()
     player.reset_hand()
@@ -61,22 +72,22 @@ while True:
         print("\nYou and the dealer have Blackjack! It's a tie!")
         # Show dealer's full hand
         show_hand("Dealer", dealer.hand)
-        round_over = True
+        result = "push"
 
     elif dealer_score == 21:
         print("\nDealer has Blackjack! You lose.")
         show_hand("Dealer", dealer.hand)
-        round_over = True
+        result = "loss"
 
     # -----------
     # Player Turn
     # -----------
-    if not round_over and player_score == 21:
+    elif player_score == 21:
         print("Blackjack! You win!")
         show_hand("Dealer", dealer.hand)
-        round_over = True
+        result = "blackjack"
 
-    if not round_over:
+    if result is None:
         while True:
             #21 after hitting, auto-stay
             if player_score == 21:
@@ -102,21 +113,18 @@ while True:
             # Player bust logic
             if player_score > 21:
                 print("You bust!")
-                player_bust = True
+                show_hand("Dealer", dealer.hand)
+                result = "loss"
                 break
 
         
         time.sleep(1)
 
-        if player_bust:
-            show_hand("Dealer", dealer.hand)
-            print("Dealer wins!")
-            round_over = True
         
         # ------------
         # Dealer Logic
         # ------------
-        if not round_over:
+        if result is None:
             # Reveal Dealer hand
             show_hand("Dealer", dealer.hand)
 
@@ -130,15 +138,29 @@ while True:
             if dealer_score > 21:
                 print("Dealer busts!")
                 print("You win!")
+                result = "win"
             elif player_score > dealer_score:
                 print("You win!")
+                result = "win"
             elif dealer_score > player_score:
                 print("Dealer wins!")
+                result = "loss"
             else:
                 print("It's a tie!")
+                result = "push"
+
+    #settle the bet
+    change = payout(bet, result)
+    bankroll += change
 
     # Final Score
     print(f"\nFinal Scores — You: {player_score} | Dealer: {dealer_score}")
+    if change > 0:
+        print(f"You won ${change}! Bankroll: ${bankroll}")
+    elif change < 0:
+        print(f"You lost ${abs(change)}! Bankroll: ${bankroll}")
+    else:
+        print(f"Push! Bankroll: ${bankroll}")
 
     play_again = input("Play again? (y/n): ").lower()
     if play_again not in ("yes", "y"):
