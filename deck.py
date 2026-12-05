@@ -5,7 +5,7 @@ import random
 
 # Intialise lists for building cards
 rank_list = [2, 3, 4, 5, 6, 7, 8, 9, 10, 'J', 'Q', 'K', 'A']
-suit_list = ['Hearts', 'Diamonds', 'Clubs', 'Spades']
+suit_symbols = {'Hearts': '♥', 'Diamonds': '♦', 'Clubs': '♣', 'Spades': '♠'}
 
 class Card:
     def __init__(self, rank, suit):
@@ -21,7 +21,7 @@ class Card:
             self.value = rank
 
     def __str__(self):
-        return f"{self.rank} of {self.suit}"
+        return f"{self.rank}{suit_symbols[self.suit]}"
 
 #  Creates and stores all 52 Card objects
 class Deck:
@@ -31,7 +31,7 @@ class Deck:
         self.shuffle()
 
     def build_deck(self):
-        for suit in suit_list:
+        for suit in suit_symbols:
             for rank in rank_list:
                 self.cards.append(Card(rank, suit))
 

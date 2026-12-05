@@ -4,9 +4,8 @@ from player import Dealer
 from player import Player
 
 def show_hand(name, hand):
-    print(f"\n{name}'s hand:")
-    for card in hand:
-        print(card)
+    cards = " ".join(str(card) for card in hand)
+    print(f"\n{name}'s hand: {cards}")
 
 # -----
 # Setup
@@ -41,9 +40,7 @@ while True:
     time.sleep(1)
 
     # Reveal 1 dealer card
-    print("\nDealer's Hand:")
-    print(dealer.hand[0])
-    print("Second card is face down")
+    print(f"\nDealer's Hand: {dealer.hand[0]} ??")
 
     time.sleep(1)
 
