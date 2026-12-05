@@ -2,6 +2,7 @@ import time
 from deck import Deck
 from player import Dealer, Player
 from betting import start_bankroll, payout
+from stats import load_stats, save_stats, record_result
 
 
 def show_hand(name, hand):
@@ -14,7 +15,14 @@ def show_hand(name, hand):
 dealer = Dealer()
 player = Player()
 deck = Deck()
-bankroll = start_bankroll
+stats = load_stats(start_bankroll)
+bankroll = stats["bankroll"]
+
+#lost all money... fresh 100
+if bankroll <= 0:
+    bankroll = start_bankroll
+
+print((f"Record: {stats['wins']} wins, {stats['losses']} losses, {stats['pushes']} pushes, {stats['blackjacks']} blackjacks"))
 
 while True:
     start_game = input("Type 'play' to begin a new game: ").strip().lower()
@@ -174,6 +182,11 @@ while True:
     #settle the bet
     change = payout(bet, result)
     bankroll += change
+
+    #save bankroll
+    record_result(stats, result)
+    stats["bankroll"] = bankroll
+    save_stats(stats)
 
     # Final Score
     print(f"\nFinal Scores — You: {player_score} | Dealer: {dealer_score}")
