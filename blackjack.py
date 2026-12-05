@@ -1,7 +1,7 @@
 import time
 from deck import Deck
 from player import Dealer, Player
-from betting import start_bankroll, payout
+from betting import start_bankroll, payout, get_bet
 from stats import load_stats, save_stats, record_result
 
 
@@ -42,7 +42,7 @@ while True:
 
     #bankroll print
     print(f"Bankroll: ${bankroll}")
-    bet = int(input("Place a bet: $"))
+    bet = get_bet(bankroll)
 
     dealer_score = 0
     player_score = 0
