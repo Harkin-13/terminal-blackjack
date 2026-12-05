@@ -9,8 +9,7 @@ class Player:
         self.hand = []
 
     def draw_card(self, deck):
-        card = deck.shuffle()
-        self.hand.append(card)
+        self.hand.append(deck.draw())
 
     def get_score(self):
         total = 0
@@ -32,29 +31,6 @@ class Player:
         self.hand = []
             
 
-class Dealer:
-    def __init__(self):
-        self.hand = []
-
-    def draw_card(self, deck):
-        card = deck.shuffle()
-        self.hand.append(card)
-
-    def get_score(self):
-        total = 0
-        ace_count = 0
-
-        for card in self.hand:
-            total += card.value
-            if card.rank == 'A':
-                ace_count += 1
-
-        # Convert Aces from 11 to 1 if we're over 21
-        while total > 21 and ace_count > 0:
-            total -= 10
-            ace_count -= 1
-
-        return total
-    
-    def reset_hand(self):
-        self.hand = []
+class Dealer(Player):
+   def should_hit(self):
+       return self.get_score() < 17

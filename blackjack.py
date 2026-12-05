@@ -4,9 +4,8 @@ from player import Dealer
 from player import Player
 
 def show_hand(name, hand):
-    print(f"\n{name}'s hand:")
-    for card in hand:
-        print(card)
+    cards = " ".join(str(card) for card in hand)
+    print(f"\n{name}'s hand: {cards}")
 
 # -----
 # Setup
@@ -41,9 +40,7 @@ while True:
     time.sleep(1)
 
     # Reveal 1 dealer card
-    print("\nDealer's Hand:")
-    print(dealer.hand[0])
-    print("Second card is face down")
+    print(f"\nDealer's Hand: {dealer.hand[0]} ??")
 
     time.sleep(1)
 
@@ -74,21 +71,29 @@ while True:
     # -----------
     # Player Turn
     # -----------
+    if not round_over and player_score == 21:
+        print("Blackjack! You win!")
+        show_hand("Dealer", dealer.hand)
+        round_over = True
+
     if not round_over:
         while True:
-
-            # Check for blackjack (auto-win)
+            #21 after hitting, auto-stay
             if player_score == 21:
-                print("Blackjack! You win!")
-                show_hand("Dealer", dealer.hand)
-                round_over = True
+                print("21! Standing...")
                 break
 
-            # Players enters 'hit' or 'stand'
-            player_turn = input("Enter 'hit' or 'stand': ").strip().lower()
-            if player_turn == 'hit':
-                player.draw_card(deck)
-                show_hand("Player", player.hand)
+            # Players enters h or s
+            player_turn = input("Enter 'h' (hit) or 's' (stand): ").strip().lower()
+            if player_turn in ('s', 'stand'):
+                break
+
+            if player_turn not in ('h', 'hit'):
+                print("Invalid input. Please enter 'h' or 's'.")
+                continue
+
+            player.draw_card(deck)
+            show_hand("Player", player.hand)
 
             # Determine player score
             player_score = player.get_score()
@@ -100,9 +105,6 @@ while True:
                 player_bust = True
                 break
 
-            # when player stands
-            if player_turn == 'stand':
-                break
         
         time.sleep(1)
 
@@ -119,10 +121,10 @@ while True:
             show_hand("Dealer", dealer.hand)
 
             # Dealer draws more if total < 17
-            while dealer_score < 17:
+            while dealer.should_hit():
                 dealer.draw_card(deck)
                 print("Dealer draws:", dealer.hand[-1])
-                dealer_score = dealer.get_score()
+            dealer_score = dealer.get_score()
 
             # Dealer bust logic
             if dealer_score > 21:
@@ -138,6 +140,6 @@ while True:
     # Final Score
     print(f"\nFinal Scores — You: {player_score} | Dealer: {dealer_score}")
 
-    play_again = input("Play again? (yes/no): ").lower()
-    if play_again != "yes":
+    play_again = input("Play again? (y/n): ").lower()
+    if play_again not in ("yes", "y"):
         break
