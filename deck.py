@@ -4,7 +4,7 @@ import random
 # -------------------
 
 # Intialise lists for building cards
-rank_list = [2, 3, 4, 5, 6, 7, 8, 9, 'J', 'Q', 'K', 'A']
+rank_list = [2, 3, 4, 5, 6, 7, 8, 9, 10, 'J', 'Q', 'K', 'A']
 suit_list = ['Hearts', 'Diamonds', 'Clubs', 'Spades']
 
 class Card:
