@@ -94,9 +94,31 @@ while True:
                 print("21! Standing...")
                 break
 
-            # Players enters h or s
-            player_turn = input("Enter 'h' (hit) or 's' (stand): ").strip().lower()
+            #double down only on first two cards, if you can afford it
+            can_double = len(player.hand) == 2 and bankroll >= bet * 2
+
+            #player enters h, s, or d
+            if can_double:
+                prompt = "Enter 'h' (hit), 's' (stand), or 'd' (double down): "
+            else:
+                prompt = "Enter 'h' (hit) or 's' (stand): "
+            player_turn = input(prompt).strip().lower()
+
             if player_turn in ('s', 'stand'):
+                break
+
+            #double down: doubles bet -> draws one card -> stand
+            if player_turn in ('d', 'double down') and can_double:
+                bet *=2
+                print(f"Bet doubled to ${bet}. Good luck!")
+                player.draw_card(deck)
+                show_hand("Player", player.hand)
+                player_score = player.get_score()
+                print(f"Player score: {player_score}")
+                if player_score > 21:
+                    print("You bust!")
+                    show_hand("Dealer", dealer.hand)
+                    result = "loss"
                 break
 
             if player_turn not in ('h', 'hit'):
