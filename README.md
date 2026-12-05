@@ -13,7 +13,7 @@ Perfect for the command line; designed as a portfolio piece to demonstrate class
 
 ## How to Run
 ```bash
-python main.py
+python blackjack.py
 ```
 (Requires Python 3.10+; no external libraries)
 
