@@ -121,10 +121,10 @@ while True:
             show_hand("Dealer", dealer.hand)
 
             # Dealer draws more if total < 17
-            while dealer_score < 17:
+            while dealer.should_hit():
                 dealer.draw_card(deck)
                 print("Dealer draws:", dealer.hand[-1])
-                dealer_score = dealer.get_score()
+            dealer_score = dealer.get_score()
 
             # Dealer bust logic
             if dealer_score > 21:
