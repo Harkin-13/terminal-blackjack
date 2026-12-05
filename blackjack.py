@@ -74,14 +74,16 @@ while True:
     # -----------
     # Player Turn
     # -----------
+    if not round_over and player_score == 21:
+        print("Blackjack! You win!")
+        show_hand("Dealer", dealer.hand)
+        round_over = True
+
     if not round_over:
         while True:
-
-            # Check for blackjack (auto-win)
+            #21 after hitting, auto-stay
             if player_score == 21:
-                print("Blackjack! You win!")
-                show_hand("Dealer", dealer.hand)
-                round_over = True
+                print("21! Standing...")
                 break
 
             # Players enters 'hit' or 'stand'
