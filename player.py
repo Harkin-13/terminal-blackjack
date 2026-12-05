@@ -9,7 +9,7 @@ class Player:
         self.hand = []
 
     def draw_card(self, deck):
-        card = deck.shuffle()
+        card = deck.draw()
         self.hand.append(card)
 
     def get_score(self):
@@ -37,7 +37,7 @@ class Dealer:
         self.hand = []
 
     def draw_card(self, deck):
-        card = deck.shuffle()
+        card = deck.draw()
         self.hand.append(card)
 
     def get_score(self):
